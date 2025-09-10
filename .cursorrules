@@ -1,0 +1,36 @@
+Quiero que actúes como un desarrollador senior en NestJS y me ayudes a crear una API REST con las siguientes características:
+
+1. **Autenticación**:
+   - Implementar login con JWT usando Guards.
+   - Endpoints:
+     - POST /auth/login → Inicio de sesión
+     - POST /auth/refresh → Refrescar token
+
+2. **CRUD de usuarios**:
+   - Endpoints:
+     - GET /usuarios → Listar usuarios
+     - GET /usuarios/:id → Consultar usuario
+     - POST /usuarios → Crear usuario
+     - PUT /usuarios/:id → Actualizar usuario
+     - DELETE /usuarios/:id → Eliminar usuario
+
+3. **Requisitos técnicos**:
+   - Endpoints versionables (ejemplo: `/api/v1/usuarios`).
+   - Base de datos PostgreSQL usando TypeORM.
+   - Configuración de migraciones con TypeORM.
+   - Validación de DTOs con class-validator y class-transformer.
+   - Documentación de API con Swagger.
+   - Seguir buenas prácticas de documentación de Google para APIs.
+   - Seguir buenas prácticas recomendadas en Node.js/NestJS (estructura de carpetas, modularización, manejo de errores).
+
+4. **Entregables esperados**:
+   - Usando el gestor de paquetes npm
+   - Estructura inicial del proyecto NestJS (carpetas y módulos).
+   - Código de los módulos `auth` y `usuarios` con controladores, servicios, entidades y DTOs.
+   - Configuración de JWT y Guards
+   - Configuración de migraciones TypeORM para PostgreSQL usando consulta SQL directamente.
+   - Configuración de Swagger para documentar endpoints.
+
+Tu respuesta debe incluir explicaciones paso a paso y fragmentos de código listos para ejecutar en un proyecto NestJS real.
+
+ 
