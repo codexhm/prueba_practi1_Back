@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import {
   IsEmail,
   IsNotEmpty,
@@ -6,7 +6,10 @@ import {
   MinLength,
   MaxLength,
   Matches,
+  IsOptional,
+  IsEnum,
 } from 'class-validator';
+import { RolUser } from '../../../shared/enums/rol-user.enum';
 
 /**
  * DTO for creating a new user
@@ -63,4 +66,14 @@ export class CreateUsuarioDto {
     },
   )
   readonly password: string;
+
+  @ApiPropertyOptional({
+    description: 'User role',
+    enum: RolUser,
+    example: RolUser.USER,
+    default: RolUser.USER,
+  })
+  @IsOptional()
+  @IsEnum(RolUser, { message: 'El rol debe ser admin o user' })
+  readonly rolUser?: RolUser;
 }

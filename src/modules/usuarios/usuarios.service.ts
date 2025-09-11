@@ -74,7 +74,7 @@ export class UsuariosService {
   async findByEmail(email: string): Promise<Usuario | null> {
     return this.usuarioRepository.findOne({
       where: { email },
-      select: ['id', 'nombre', 'apellido', 'email', 'password', 'isActive', 'createdAt', 'updatedAt'],
+      select: ['id', 'nombre', 'apellido', 'email', 'password', 'isActive', 'rolUser', 'createdAt', 'updatedAt'],
     });
   }
 

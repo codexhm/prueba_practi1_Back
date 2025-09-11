@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { Exclude, Expose } from 'class-transformer';
+import { RolUser } from '../../../shared/enums/rol-user.enum';
 
 /**
  * DTO for user response (excludes sensitive information)
@@ -40,6 +41,14 @@ export class UsuarioResponseDto {
   })
   @Expose()
   isActive: boolean;
+
+  @ApiProperty({
+    description: 'User role',
+    enum: RolUser,
+    example: RolUser.USER,
+  })
+  @Expose()
+  rolUser: RolUser;
 
   @ApiProperty({
     description: 'User creation date',

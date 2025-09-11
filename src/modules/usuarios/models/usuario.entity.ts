@@ -8,6 +8,7 @@ import {
   BeforeUpdate,
 } from 'typeorm';
 import * as bcrypt from 'bcrypt';
+import { RolUser } from '../../../shared/enums/rol-user.enum';
 
 /**
  * Usuario entity representing users in the system
@@ -31,6 +32,13 @@ export class Usuario {
 
   @Column({ type: 'boolean', default: true })
   isActive: boolean;
+
+  @Column({ 
+    type: 'enum', 
+    enum: RolUser, 
+    default: RolUser.USER 
+  })
+  rolUser: RolUser;
 
   @CreateDateColumn({ type: 'timestamp' })
   createdAt: Date;

@@ -8,6 +8,7 @@ import {
   Delete,
   UseGuards,
   HttpStatus,
+  HttpCode,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -21,6 +22,7 @@ import { CreateUsuarioDto } from './models/create-usuario.dto';
 import { UpdateUsuarioDto } from './models/update-usuario.dto';
 import { UsuarioResponseDto } from './models/usuario-response.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
+import { AdminGuard } from '../../shared/guards/admin.guard';
 
 /**
  * Controller for managing users
@@ -31,9 +33,11 @@ export class UsuariosController {
   constructor(private readonly usuariosService: UsuariosService) {}
 
   /**
-   * Create a new user
+   * Create a new user (admins and users can create)
    */
   @Post()
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth('JWT-auth')
   @ApiOperation({ summary: 'Crear un nuevo usuario' })
   @ApiResponse({
     status: HttpStatus.CREATED,
@@ -48,12 +52,16 @@ export class UsuariosController {
     status: HttpStatus.CONFLICT,
     description: 'El email ya está registrado',
   })
+  @ApiResponse({
+    status: HttpStatus.UNAUTHORIZED,
+    description: 'No autorizado',
+  })
   async create(@Body() createUsuarioDto: CreateUsuarioDto): Promise<UsuarioResponseDto> {
     return this.usuariosService.create(createUsuarioDto);
   }
 
   /**
-   * Get all users
+   * Get all users (admins and users can read)
    */
   @Get()
   @UseGuards(JwtAuthGuard)
@@ -73,7 +81,7 @@ export class UsuariosController {
   }
 
   /**
-   * Get user by ID
+   * Get user by ID (admins and users can read)
    */
   @Get(':id')
   @UseGuards(JwtAuthGuard)
@@ -106,10 +114,10 @@ export class UsuariosController {
   }
 
   /**
-   * Update user by ID
+   * Update user by ID (only admins)
    */
   @Patch(':id')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, AdminGuard)
   @ApiBearerAuth('JWT-auth')
   @ApiOperation({ summary: 'Actualizar usuario por ID' })
   @ApiParam({
@@ -138,6 +146,10 @@ export class UsuariosController {
     status: HttpStatus.UNAUTHORIZED,
     description: 'No autorizado - Token JWT requerido',
   })
+  @ApiResponse({
+    status: HttpStatus.FORBIDDEN,
+    description: 'Solo los administradores pueden actualizar usuarios',
+  })
   async update(
     @Param('id') id: string,
     @Body() updateUsuarioDto: UpdateUsuarioDto,
@@ -146,10 +158,11 @@ export class UsuariosController {
   }
 
   /**
-   * Delete user by ID (soft delete)
+   * Delete user by ID (only admins)
    */
   @Delete(':id')
-  @UseGuards(JwtAuthGuard)
+  @UseGuards(JwtAuthGuard, AdminGuard)
+  @HttpCode(HttpStatus.NO_CONTENT)
   @ApiBearerAuth('JWT-auth')
   @ApiOperation({ summary: 'Eliminar usuario por ID' })
   @ApiParam({
@@ -172,6 +185,10 @@ export class UsuariosController {
   @ApiResponse({
     status: HttpStatus.UNAUTHORIZED,
     description: 'No autorizado - Token JWT requerido',
+  })
+  @ApiResponse({
+    status: HttpStatus.FORBIDDEN,
+    description: 'Solo los administradores pueden eliminar usuarios',
   })
   async remove(@Param('id') id: string): Promise<void> {
     return this.usuariosService.remove(id);
