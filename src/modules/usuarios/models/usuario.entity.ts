@@ -36,7 +36,8 @@ export class Usuario {
   @Column({ 
     type: 'enum', 
     enum: RolUser, 
-    default: RolUser.USER 
+    default: RolUser.USER, 
+    name: 'rol_user' 
   })
   rolUser: RolUser;
 
