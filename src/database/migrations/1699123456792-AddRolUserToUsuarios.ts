@@ -18,18 +18,18 @@ export class AddRolUserToUsuarios1699123456792 implements MigrationInterface {
     // Add rolUser column to usuarios table
     await queryRunner.query(`
       ALTER TABLE "usuarios" 
-      ADD COLUMN "rolUser" "public"."usuarios_roluser_enum" NOT NULL DEFAULT 'user';
+      ADD COLUMN "rol_user" "public"."usuarios_roluser_enum" NOT NULL DEFAULT 'user';
     `);
 
     // Create index for rolUser
     await queryRunner.query(`
-      CREATE INDEX "IDX_usuarios_rolUser" ON "usuarios" ("rolUser");
+      CREATE INDEX "IDX_usuarios_rol_user" ON "usuarios" ("rol_user");
     `);
 
     // Update existing users - set first user as admin if exists
     await queryRunner.query(`
       UPDATE "usuarios" 
-      SET "rolUser" = 'admin' 
+      SET "rol_user" = 'admin' 
       WHERE "id" = (
         SELECT "id" 
         FROM "usuarios" 
@@ -43,8 +43,8 @@ export class AddRolUserToUsuarios1699123456792 implements MigrationInterface {
    * Revert the migration
    */
   public async down(queryRunner: QueryRunner): Promise<void> {
-    await queryRunner.query(`DROP INDEX "IDX_usuarios_rolUser";`);
-    await queryRunner.query(`ALTER TABLE "usuarios" DROP COLUMN "rolUser";`);
+    await queryRunner.query(`DROP INDEX "IDX_usuarios_rol_user";`);
+    await queryRunner.query(`ALTER TABLE "usuarios" DROP COLUMN "rol_user";`);
     await queryRunner.query(`DROP TYPE "public"."usuarios_roluser_enum";`);
   }
 }
