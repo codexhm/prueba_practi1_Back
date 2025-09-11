@@ -29,6 +29,9 @@ async function bootstrap(): Promise<void> {
     }),
   );
 
+  // Set global prefix
+  app.setGlobalPrefix('api');
+
   // Enable versioning
   app.enableVersioning({
     type: VersioningType.URI,
